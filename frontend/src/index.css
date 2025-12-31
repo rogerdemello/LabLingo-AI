@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: 
+      radial-gradient(at 20% 30%, rgba(107, 122, 255, 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 70%, rgba(249, 72, 141, 0.12) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(167, 139, 250, 0.1) 0px, transparent 50%),
+      linear-gradient(135deg, #fafbff 0%, #f8f9ff 50%, #fff8fb 100%);
+  }
+  
+  .glass {
+    @apply bg-white/85 backdrop-blur-xl border border-neutral-200/60;
+    box-shadow: 
+      0 4px 24px -4px rgba(0, 0, 0, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  
+  .card-elegant {
+    @apply transition-all duration-[400ms] ease-out;
+    @apply hover:shadow-medium hover:-translate-y-1;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-br from-primary-600 via-primary-500 to-accent-500 bg-clip-text text-transparent;
+  }
+  
+  .gradient-subtle {
+    background: linear-gradient(135deg, 
+      rgba(107, 122, 255, 0.08) 0%, 
+      rgba(167, 139, 250, 0.05) 50%,
+      rgba(249, 72, 141, 0.08) 100%
+    );
+  }
+}
+
+/* Custom scrollbar - more subtle */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6b7aff, #f9488d);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4e5ff5, #e7286a);
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(107, 122, 255, 0.2);
+  color: inherit;
+}
